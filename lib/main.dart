@@ -3,7 +3,10 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:provider/provider.dart';
 import 'providers/auth_provider.dart';
 import 'providers/weather_provider.dart';
+import 'screens/auth_wrapper.dart';
 import 'screens/home_screen.dart';
+import 'screens/login_screen.dart';
+import 'screens/signup_screen.dart';
 import 'firebase_options.dart';
 
 void main() async {
@@ -38,10 +41,12 @@ class MyApp extends StatelessWidget {
           useMaterial3: true,
         ),
         debugShowCheckedModeBanner: false,
-        // Directly show HomeScreen since login is removed
-        home: const HomeScreen(),
+        // Use AuthWrapper to handle authentication state
+        home: const AuthWrapper(),
         routes: {
           '/home': (context) => const HomeScreen(),
+          '/login': (context) => const LoginScreen(),
+          '/signup': (context) => const SignupScreen(),
           '/weather': (context) => const HomeScreen(),
         },
       ),
